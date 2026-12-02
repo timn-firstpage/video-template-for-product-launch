@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Template for Product Launch"
+  short_description: "Render a narrated product launch film and its editable source"
+  default_prompt: "用 $video-template-for-product-launch 根据我的产品 repo、文档和参考片，一次完成带旁白、配乐的产品宣传片，交付 MP4 和可编辑工程。"

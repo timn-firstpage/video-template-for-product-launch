@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Relay · Product launch</title>
+  <link rel="stylesheet" href="film.css">
+</head>
+<body>
+  <main id="film" data-composition-id="main" data-start="0" data-duration="24" data-width="1600" data-height="900" data-fps="24">
+    <section id="picture" class="clip" data-start="0" data-duration="24" data-track-index="1">
+      <header class="masthead"><span class="mark" data-mark></span><span data-brand></span></header>
+      <div class="copy" id="copy"><h1 id="headline"></h1><p id="description"></p></div>
+      <div class="window" id="window">
+        <div id="native">
+          <div class="toolbar"><span class="small-mark" data-mark></span><strong data-brand></strong><span class="toolbar-rule"></span>Workspace</div>
+          <div class="queue-title">Release queue</div>
+          <div class="status-band">
+            <div><b>03</b><small>Changes</small></div>
+            <div><b id="ready-count">02</b><small>Ready to release</small></div>
+            <div><b id="wait-count">01</b><small>Needs review</small></div>
+          </div>
+          <div class="table-head"><span>Change</span><span>Status</span></div>
+          <div class="change-row" id="row-main"><span class="item-symbol">⌕</span><strong>Search filters</strong><span class="pill pending" id="pill">Needs review</span></div>
+          <div class="inline-proof" id="proof">
+            <div class="proof-caption">Preflight checks</div>
+            <div class="check"><span></span>Compatibility</div>
+            <div class="check"><span></span>Permissions</div>
+            <div class="check"><span></span>Rollout plan</div>
+            <div class="proof-button" id="action">Run preflight <b>↗</b></div>
+          </div>
+          <div class="change-row" id="row-two"><span class="item-symbol">↳</span><strong>Faster imports</strong><span class="pill">Ready</span></div>
+          <div class="change-row" id="row-three"><span class="item-symbol">≡</span><strong>Activity log</strong><span class="pill">Ready</span></div>
+        </div>
+        <div id="captures"></div>
+      </div>
+      <div id="outro">
+        <div class="end-rule" aria-hidden="true"></div>
+        <div class="end-copy"><div class="end-brand"><span class="mark" data-mark></span><span data-brand></span></div>
+        <h2 id="end-title"></h2><div id="end-action"></div></div>
+      </div>
+      <svg id="pointer" viewBox="0 0 48 56" width="48" height="56" aria-hidden="true"><path d="M6 5 42 31 26 34 18 50Z" fill="var(--accent)" stroke="var(--ink)" stroke-width="3.4" stroke-linejoin="round"/></svg>
+      <div id="click-ring" aria-hidden="true"></div>
+    </section>
+    <audio id="sound" class="clip" src="assets/mix.wav" preload="auto" data-start="0" data-duration="24" data-track-index="0" data-volume="1"></audio>
+  </main>
+  <script src="assets/gsap.min.js"></script>
+  <script src="film-data.js"></script>
+  <script src="film.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines.main = window.launchTimeline;
+  </script>
+</body>
+</html>

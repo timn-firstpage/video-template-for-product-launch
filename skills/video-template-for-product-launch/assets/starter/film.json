@@ -1,0 +1,29 @@
+{
+  "duration": 24,
+  "language": "en-US",
+  "brand": {"name": "Relay", "monogram": "r.", "paper": "#eeeaf3", "ink": "#251f33", "accent": "#c5ee94"},
+  "beats": [
+    {"at": 0, "headline": "Know what’s ready.", "detail": "A release queue with every change in view."},
+    {"at": 4.25, "headline": "Open the change.", "detail": "Find the checks still waiting for a decision."},
+    {"at": 8.65, "headline": "Run the checks.", "detail": "Compatibility, permissions and rollout, checked together."},
+    {"at": 15.25, "headline": "Ready to ship.", "detail": "The release queue updates as soon as a change is ready."}
+  ],
+  "pointer": [
+    {"at": 0, "x": 1482, "y": 714}, {"at": 1.5, "x": 1405, "y": 663},
+    {"at": 3.88, "x": 1045, "y": 478}, {"at": 4.55, "x": 1045, "y": 478},
+    {"at": 6.1, "x": 1232, "y": 566}, {"at": 8.25, "x": 1358, "y": 594},
+    {"at": 9.0, "x": 1358, "y": 594}, {"at": 10.55, "x": 1197, "y": 656},
+    {"at": 12.8, "x": 1168, "y": 666}, {"at": 14.85, "x": 1358, "y": 594},
+    {"at": 15.55, "x": 1358, "y": 594}, {"at": 17.5, "x": 1480, "y": 704}
+  ],
+  "clicks": [4.18, 8.55, 15.14],
+  "endCard": {"at": 20.1, "title": "Clear the way to release.", "action": "Open the release queue"},
+  "narration": [
+    {"at": 0.4, "end": 4.05, "text": "Three changes are waiting to go live."},
+    {"at": 4.7, "end": 8.15, "text": "Open the change that needs a review."},
+    {"at": 9.1, "end": 13.7, "text": "Run all three checks together."},
+    {"at": 15.65, "end": 19.8, "text": "Add it to the release. All three changes are ready."},
+    {"at": 20.65, "end": 23.85, "text": "Clear the way with Relay."}
+  ],
+  "audio": {"music": true}
+}
