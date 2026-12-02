@@ -1,0 +1,4 @@
+interface:
+  display_name: "Product Film Storyboard"
+  short_description: "Plan product films with real UI, color roles and motivated cuts"
+  default_prompt: "用 $product-film-storyboard 根据我的产品文档、最新 UI 和参考片，安排配色、操作动线、转场和旁白。"
