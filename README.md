@@ -20,6 +20,18 @@
 
 也可以把仓库里的 `skills/video-template-for-product-launch` 文件夹复制到 `~/.codex/skills/`，或 `CODEX_HOME` 下的 `skills/`。安装后开新对话，用上面的调用名。
 
+## 1–4 分钟的介绍片 / 内部推广片
+
+除了几十秒的 launch 片，这个 skill 也能做给同事或管理层看的 3 分钟介绍片：痛点开场、品牌在静音后的重拍登场、重建产品 UI 讲核心概念、用接力动画演示团队协作、最后号召行动。[方法与钩子](skills/video-template-for-product-launch/references/long-form-intro.md) · [3 分钟案例拆解](skills/video-template-for-product-launch/references/workspace-intro-case.md)
+
+```sh
+node skills/video-template-for-product-launch/scripts/launch.mjs init my-intro --long-form
+cd my-intro
+python -I tools/make-voice.py   # edge-tts 神经网络配音，逐句实测时长
+python -I tools/make-score.py   # 按场景表生成踩点配乐（无版权）
+npm install && npm run render
+```
+
 ## 默认沿用什么风格
 
 **第一参照是已经完成的 Forecasting 发布片。** 从真实首页进入 GA4 导入，清洗后的曲线延伸成预测图，转入目标关键词后让观众看见 Auto Fill 填表，调完情景再回到更新后的完整图表。每次镜头移动都有操作或可见变化支撑。换产品时沿用这种讲法，从新产品 UI 重新提取用色、控件和数据。[主案例镜头拆解](skills/video-template-for-product-launch/references/forecasting-case.md)
@@ -36,7 +48,7 @@
 
 ## 自己跑一遍
 
-准备 **Node.js 22+、npm、FFmpeg 和 ffprobe**。本地合成旁白使用 Windows SAPI、macOS 系统语音或 Linux espeak；有录音时可直接使用。首次安装依赖和 Chromium 可能需要联网。以下命令在本仓库根目录执行。
+准备 **Node.js 22+、npm、FFmpeg 和 ffprobe**。旁白优先用 `tools/make-voice.py`（edge-tts 神经网络语音）；离线时使用 Windows SAPI、macOS 系统语音或 Linux espeak；有录音时可直接使用。长片的配乐生成需要 Python 3 + numpy + scipy。首次安装依赖和 Chromium 可能需要联网。以下命令在本仓库根目录执行。
 
 ```sh
 node skills/video-template-for-product-launch/scripts/launch.mjs init my-launch

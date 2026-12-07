@@ -44,3 +44,11 @@ npm run render
 ## 验收
 
 渲染器核对视频编码、画布、帧率、时长和立体声音轨。再对解码后的成片取开场、操作前后、参数调整、完整结果和结束帧。观察鼠标有没有偏离目标、旁白关键词是否匹配可见变化、正文在目标播放尺寸能否读清。最终归档从源码 ZIP 解压验证。内置工程输出 1600 × 900、24 fps 的 H.264 / AAC MP4。用户要求不同画幅时，同时更新画布、机位、指针坐标、渲染规格和导出校验。
+
+## 长片与 Windows 实测备注
+
+- 多场景长片：`node skills/video-template-for-product-launch/scripts/launch.mjs init my-intro --long-form`。随后在工程里运行 `python -I tools/make-voice.py`（需要 `pip install edge-tts`）和 `python -I tools/make-score.py`（需要 numpy、scipy），再 `npm install`、`npm run render`。`film.json` 的 `audio.score` 描述 BPM、段落、静音拍、riser、impact 与 whoosh；`pointerPath` 是 `[秒, x, y, 是否可见]` 列表。
+- edge-tts 偶尔联网失败或在 shell 循环里吞掉 stdin；`make-voice.py` 已关闭 stdin 并重试，失败后重跑即可续做。
+- Windows 用 `winget install Gyan.FFmpeg` 安装后，当前 shell 的 PATH 不会刷新；把 `ffmpeg-*/bin` 加入 PATH，或设置 `FFMPEG_PATH` / `FFPROBE_PATH`。
+- 渲染时间约为片长的 6–7 倍（3 分钟片在笔记本上约 20 分钟）。长片放到后台渲染并监看日志，不要依赖单次前台超时。
+- 交付平台对附件大小有上限时，另出分享版：`ffmpeg -i product-launch.mp4 -c:v libx264 -preset slow -crf 30 -tune animation -c:a aac -b:a 128k -movflags +faststart share.mp4`（3 分钟约 6 MB）。源码包可去掉能重新生成的 `assets/mix.wav`、`assets/music.wav` 与 `audio-work/`。

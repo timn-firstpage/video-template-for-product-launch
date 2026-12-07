@@ -16,18 +16,23 @@ const manifest = {
   },
   dependencies: {'adm-zip': '0.6.1', gsap: '3.13.0', hyperframes: '0.8.185'},
 };
-const usage = 'Usage: launch.mjs init <new-project> | prepare <project> [--reuse-mix] | render <project> [--reuse-mix]';
+const usage = 'Usage: launch.mjs init <new-project> [--long-form] | prepare <project> [--reuse-mix] | render <project> [--reuse-mix]';
 
-function init(project) {
+function init(project, longForm) {
   const starter = path.resolve(toolDir, '../assets/starter');
   if (!fs.existsSync(path.join(starter, 'film.json'))) throw Error('Run init from the installed skill directory.');
   if (fs.existsSync(project) && fs.readdirSync(project).length) throw Error('Choose an empty or new project folder.');
-  fs.mkdirSync(project, {recursive: true});
-  fs.cpSync(starter, project, {recursive: true, errorOnExist: true, force: false});
+  // The folder is new or empty, so nothing can be overwritten. errorOnExist on the root
+  // directory itself fails with EEXIST on Windows, so it is not used here.
+  fs.cpSync(starter, project, {recursive: true, force: false});
+  if (longForm) {
+    // Overlay the multi-scene engine (index.html, film.css, film.js, film.json).
+    fs.cpSync(path.resolve(toolDir, '../assets/long-form'), project, {recursive: true, force: true});
+  }
   const tools = path.join(project, 'tools');
   fs.mkdirSync(tools, {recursive: true});
   for (const file of fs.readdirSync(toolDir)) {
-    if (/\.(?:mjs|ps1)$/.test(file)) fs.copyFileSync(path.join(toolDir, file), path.join(tools, file));
+    if (/\.(?:mjs|ps1|py)$/.test(file)) fs.copyFileSync(path.join(toolDir, file), path.join(tools, file));
   }
   fs.writeFileSync(path.join(project, 'package.json'), JSON.stringify(manifest, null, 2) + '\n');
   console.log('Created', project, '\nEdit film.json and the UI. Run npm install, then npm run render inside the project.');
@@ -199,10 +204,10 @@ function render(project, film, reuseMix) {
 
 try {
   const [command, dir, ...options] = process.argv.slice(2);
-  if (!['init', 'prepare', 'render'].includes(command) || !dir ||
-      options.some(o => !['--reuse-mix', '--reuse-audio'].includes(o))) throw Error(usage);
+  const allowed = command === 'init' ? ['--long-form'] : ['--reuse-mix', '--reuse-audio'];
+  if (!['init', 'prepare', 'render'].includes(command) || !dir || options.some(o => !allowed.includes(o))) throw Error(usage);
   const project = path.resolve(dir);
-  if (command === 'init') init(project);
+  if (command === 'init') init(project, options.includes('--long-form'));
   else {
     const film = readFilm(project);
     const reuseMix = options.length > 0;

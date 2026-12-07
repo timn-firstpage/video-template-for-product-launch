@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Long-form intro</title>
+  <link rel="stylesheet" href="film.css">
+</head>
+<body>
+  <main id="film" data-composition-id="main" data-start="0" data-duration="24" data-width="1600" data-height="900" data-fps="24">
+    <section id="picture" class="clip" data-start="0" data-duration="24" data-track-index="1">
+      <div id="stage"></div>
+      <svg id="pointer" viewBox="0 0 48 56" width="40" height="47" aria-hidden="true"><path d="M6 5 42 31 26 34 18 50Z" fill="#1C1917" stroke="#FCFCFB" stroke-width="3.2" stroke-linejoin="round"/></svg>
+      <div id="click-ring" aria-hidden="true"></div>
+    </section>
+    <audio id="sound" class="clip" src="assets/mix.wav" preload="auto" data-start="0" data-duration="24" data-track-index="0" data-volume="1"></audio>
+  </main>
+  <script src="assets/gsap.min.js"></script>
+  <script src="film-data.js"></script>
+  <script src="film.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines.main = window.launchTimeline;
+  </script>
+</body>
+</html>

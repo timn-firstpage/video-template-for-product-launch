@@ -1,0 +1,20 @@
+{
+ "duration": 24,
+ "language": "en-US",
+ "brand": {"name": "Northwind", "monogram": "n", "paper": "#F7F7F5", "ink": "#1C1917", "accent": "#2F6BD0"},
+ "beats": [{"at": 0, "headline": "Hook"}, {"at": 10, "headline": "Product"}, {"at": 16, "headline": "Hand-offs"}],
+ "clicks": [14.0],
+ "pointerPath": [[12.4, 1560, 860, 0], [12.8, 1300, 720, 1], [13.8, 800, 640, 1], [14.6, 820, 660, 1], [15.4, 1300, 800, 0]],
+ "endCard": {"at": 21, "title": "Northwind", "action": "Start with one task."},
+ "narration": [
+  {"at": 0.6, "end": 4.6, "text": "Every week, your team juggles dozens of jobs."},
+  {"at": 5.2, "end": 8.8, "text": "Each one has its own tool, its own files, its own owner."},
+  {"at": 10.4, "end": 13.4, "text": "Northwind puts them in one place."},
+  {"at": 16.2, "end": 20.6, "text": "And the work passes from one specialist to the next, on its own."},
+  {"at": 21.4, "end": 23.6, "text": "Start with one task."}
+ ],
+ "voice": {"tts": {"engine": "edge-tts", "name": "en-US-AndrewMultilingualNeural", "rate": "+6%"}},
+ "audio": {"music": true, "score": {"bpm": 120,
+   "sections": [[0, 4, "intro"], [4, 9, "tension"], [9, 10, "stop"], [10, 16, "grooveA"], [16, 20.5, "drop"], [20.5, 21, "stop"], [21, 24, "outro"]],
+   "risers": [[7, 2]], "impacts": [10, 21], "whooshes": [15.8]}}
+}

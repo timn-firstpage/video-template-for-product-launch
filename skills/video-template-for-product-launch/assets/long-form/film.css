@@ -1,0 +1,24 @@
+/* Replace these tokens with the product's own CSS variables (convert OKLCH to hex). */
+:root {
+  --paper: #F7F7F5; --card: #FCFCFB; --ink: #1C1917; --muted: #6B635C; --line: #E8E4DC;
+  --brand: #2F6BD0; --wash: #E8EFFB; --dark: #1A1715; --dark-ink: #F3EFE8;
+  --green: #2E9D5B; --amber: #D9A21B;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1600px; height: 900px; overflow: hidden; background: var(--paper); }
+body { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+#film, #picture, #stage { position: absolute; inset: 0; width: 1600px; height: 900px; overflow: hidden; }
+.scene { position: absolute; inset: 0; overflow: hidden; display: none; }
+.abs { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+.world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.kin { font-weight: 700; letter-spacing: -0.035em; line-height: 1; white-space: nowrap; }
+.mono { font-family: ui-monospace, 'Cascadia Mono', monospace; }
+.card { width: 500px; height: 150px; border-radius: 16px; background: var(--card); border: 1.5px solid var(--line); box-shadow: 0 10px 30px -18px rgba(28,25,23,.25); padding: 20px 24px; }
+.card .top { font-size: 17px; color: var(--muted); }
+.card .title { font-size: 25px; font-weight: 600; margin-top: 12px; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 15px; background: #F1EFEA; color: var(--muted); font-size: 15px; font-weight: 500; white-space: nowrap; }
+.btn { height: 60px; padding: 0 28px; border-radius: 14px; background: var(--ink); color: var(--card); display: flex; align-items: center; font-size: 22px; font-weight: 650; white-space: nowrap; }
+.av { width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 26px; box-shadow: 0 0 0 6px var(--paper); }
+.baton { padding: 14px 22px; border-radius: 14px; background: var(--brand); color: #fff; font-size: 21px; font-weight: 650; white-space: nowrap; }
+#pointer { position: absolute; left: 0; top: 0; opacity: 0; z-index: 50; }
+#click-ring { position: absolute; left: 0; top: 0; width: 58px; height: 58px; border-radius: 50%; border: 3px solid var(--brand); display: none; z-index: 49; }
