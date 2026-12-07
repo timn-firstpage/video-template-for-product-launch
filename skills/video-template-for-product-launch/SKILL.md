@@ -7,6 +7,10 @@ description: "Produce a finished product launch video or a 1–4 minute intro/pr
 
 一次委托默认交付可播放的 MP4 和可复现的工程 ZIP。把取材、分镜、配色、动画、旁白、混音和导出当作同一项制作。用户明确只要其中一环时按该范围交付。沿用已经给过的产品资料、参考片和偏好。
 
+## 先补齐需求
+
+开工前按[需求表](assets/brief-template.md)核对请求：A1–A8（目的、受众、语言/时长/画幅、对象与资料、痛点、重点、主秀、CTA）齐了就开工，缺的必填项一次问完；其他项用默认值并在交付时注明。需要发给同事填写时，提供 Word 版 `assets/brief-template.docx`（英文，灰字为示例）。
+
 ## 从产品取材
 
 先读[已验证的 57 秒 Forecasting 案例](references/forecasting-case.md)。它是本 skill 的主要制作参照，决定如何让真实操作、提问、界面反馈和英文旁白连成一条动线。新产品有自己的流程和视觉语言。

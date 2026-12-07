@@ -32,6 +32,10 @@ python -I tools/make-score.py   # 按场景表生成踩点配乐（无版权）
 npm install && npm run render
 ```
 
+## 需求表
+
+给同事用的英文需求表：[Word 版](skills/video-template-for-product-launch/assets/brief-template.docx) · [文字版](skills/video-template-for-product-launch/assets/brief-template.md)。快速版只要回答 8 题（目的、受众、格式、对象与资料、痛点、重点、主秀、CTA），其余有默认值。
+
 ## 默认沿用什么风格
 
 **第一参照是已经完成的 Forecasting 发布片。** 从真实首页进入 GA4 导入，清洗后的曲线延伸成预测图，转入目标关键词后让观众看见 Auto Fill 填表，调完情景再回到更新后的完整图表。每次镜头移动都有操作或可见变化支撑。换产品时沿用这种讲法，从新产品 UI 重新提取用色、控件和数据。[主案例镜头拆解](skills/video-template-for-product-launch/references/forecasting-case.md)
